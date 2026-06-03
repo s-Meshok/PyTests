@@ -1,0 +1,30 @@
+def Transpose(matrix: list[list[int]]) -> list[list[int]]:
+    return [[row[i] for row in matrix] for i in range(len(matrix[0]))]
+
+def Transpose2(matrix: list[list[int]]) -> list[list[int]]:
+    return list(map(list, zip(*matrix)))
+
+my_matrix: list[list[int]] = [
+            [1, 2, 3, 4],
+            [5, 6, 7, 8],
+            [9, 10, 11, 12]
+            ]
+
+print(my_matrix, '\n')
+print(*[my_matrix[i] for i in range(len(my_matrix))], '\n', sep="\n")
+
+new_matrix = [[row[i] for row in my_matrix] for i in range(len(my_matrix[0]))]
+new_matrix2 = Transpose(my_matrix)
+
+print(new_matrix, '\n', *new_matrix2, '\n', sep="\n")
+
+print(*[list(row) for row in zip(*my_matrix)], '\n', sep="\n")
+
+print(*Transpose2(my_matrix), '\n', sep="\n")
+
+# ! Работа Transpose2 упрощенно выглядит так:
+a: tuple[tuple[int, ...], ...] = (1, 2, 3), (4, 5, 6), (7, 8, 9)
+print(list(map(list, zip(*a)))) # На каждый кортеж применяется функция list, которая преобразует его в список. Результат - список списков, представляющий транспонированную матрицу.
+
+
+
